@@ -36,6 +36,18 @@ const card = (g, lang) => {
           </li>`;
 };
 
+// Search engines read these as the hours at the address, so only gatherings at church belong here.
+export const churchHours = gatherings.filter((g) => !g.online).map((g) => ({
+  '@type': 'OpeningHoursSpecification',
+  dayOfWeek: `https://schema.org/${languages.en.days[g.day]}`, opens: g.start, closes: g.end,
+}));
+
+export const sitemap = (base) => `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${Object.values(languages).map((t) => `  <url><loc>${base}${t.path}</loc></url>`).join('\n')}
+</urlset>
+`;
+
 export function page(lang) {
   const t = languages[lang];
   const ld = {
@@ -44,15 +56,16 @@ export function page(lang) {
     address: { '@type': 'PostalAddress', streetAddress: address.street, postalCode: address.postcode, addressLocality: 'Gent', addressCountry: 'BE' },
     email: contact.email,
     telephone: contact.phone,
+    openingHoursSpecification: churchHours,
     sameAs: Object.values(social),
-    ...(site && { url: site + t.path, logo: `${site}/logo.svg` }),
+    ...(site && { url: site + t.path, logo: `${site}/logo.svg`, image: `${site}/share.png` }),
   };
   return `<!doctype html>
 <html lang="${lang}" data-locale="${t.locale}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>VNC Worldwide, ${t.city}</title>
+  <title>${t.title}</title>
   <meta name="description" content="${t.description}">
   <meta property="og:title" content="VNC Worldwide">
   <meta property="og:description" content="${t.description}">
@@ -61,7 +74,8 @@ export function page(lang) {
   <meta property="og:image" content="${site}/share.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="${site}${t.path}">${Object.entries(languages).map(([l, x]) => `
-  <link rel="alternate" hreflang="${l}" href="${site}${x.path}">`).join('')}` : ''}
+  <link rel="alternate" hreflang="${l}" href="${site}${x.path}">`).join('')}
+  <link rel="alternate" hreflang="x-default" href="${site}/">` : ''}
   <link rel="icon" href="/logo.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -125,6 +139,11 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   for (const [lang, t] of Object.entries(languages)) {
     mkdirSync(`dist${t.path}`, { recursive: true });
     writeFileSync(`dist${t.path === '/' ? '' : t.path}/index.html`, page(lang));
+  }
+  // Both need full addresses, which only the Vercel build knows.
+  if (site) {
+    writeFileSync('dist/sitemap.xml', sitemap(site));
+    writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`);
   }
   console.log('Built dist/');
 }

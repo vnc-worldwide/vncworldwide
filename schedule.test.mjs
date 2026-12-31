@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { gatherings, languages } from './content.mjs';
-import { formatTime } from './build.mjs';
+import { churchHours, formatTime, sitemap } from './build.mjs';
 import { formatNight, gentToday, nextNight } from './static/schedule.js';
 
 const night = (iso) => nextNight(5, gentToday(new Date(iso)));
@@ -32,4 +32,8 @@ test('time formats', () => {
   assert.deepEqual(['en', 'fr', 'nl'].map((l) => formatTime(sunday, l)), ['10:30 AM – 1 PM', '10h30 – 13h', '10u30 – 13u']);
   assert.equal(formatTime(prayer, 'en'), '8 – 9 PM');
   assert.equal(formatTime(midnight, 'fr'), 'Minuit');
+});
+test('what search engines read', () => {
+  assert.deepEqual(churchHours.map((h) => [h.dayOfWeek, h.opens, h.closes]), [['https://schema.org/Sunday', '10:30', '13:00']]);
+  assert.deepEqual(sitemap('https://x.test').match(/(?<=<loc>)[^<]+/g), ['https://x.test/', 'https://x.test/fr', 'https://x.test/nl']);
 });

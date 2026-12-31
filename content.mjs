@@ -33,7 +33,8 @@ export const languages = {
     midnight: 'Midnight', next: 'Next:', night: 'night of {from} to {to}', gatherings: 'Gatherings',
     find: 'Find the church', directions: 'Get directions', map: 'Map of the streets around Harelbekestraat 64 in Gent',
     skip: 'Skip to content', language: 'Language', mapData: 'Map data ©', contributors: 'OpenStreetMap contributors',
-    description: 'Sunday service at Harelbekestraat 64, 9000 Gent, and prayer on Teams during the week. VNC Worldwide, Victory Christian Network of Churches.',
+    title: 'VNC Worldwide | Church in Ghent (Gent)',
+    description: 'Christian church in Ghent (Gent), Belgium. Sunday service at Harelbekestraat 64, 9000 Gent, and prayer on Teams during the week. Victory Christian Network of Churches.',
   },
   fr: {
     path: '/fr', name: 'Français', locale: 'fr-BE', city: 'Gand',
@@ -45,7 +46,8 @@ export const languages = {
     midnight: 'Minuit', next: 'Prochaine :', night: 'nuit du {from} au {to}', gatherings: 'Rendez-vous',
     find: 'Trouver l’église', directions: 'Itinéraire', map: 'Plan des rues autour de la Harelbekestraat 64 à Gand',
     skip: 'Aller au contenu', language: 'Langue', mapData: 'Données cartographiques ©', contributors: 'les contributeurs d’OpenStreetMap',
-    description: 'Culte du dimanche à la Harelbekestraat 64, 9000 Gand, et prière sur Teams en semaine. VNC Worldwide, Victory Christian Network of Churches.',
+    title: 'VNC Worldwide | Église à Gand',
+    description: 'Église chrétienne à Gand, en Belgique. Culte du dimanche à la Harelbekestraat 64, 9000 Gand, et prière sur Teams en semaine. Victory Christian Network of Churches.',
   },
   nl: {
     path: '/nl', name: 'Nederlands', locale: 'nl-BE', city: 'Gent',
@@ -57,6 +59,7 @@ export const languages = {
     midnight: 'Middernacht', next: 'Volgende:', night: 'nacht van {from} op {to}', gatherings: 'Bijeenkomsten',
     find: 'Vind de kerk', directions: 'Routebeschrijving', map: 'Kaart van de straten rond Harelbekestraat 64 in Gent',
     skip: 'Naar de inhoud', language: 'Taal', mapData: 'Kaartgegevens ©', contributors: 'OpenStreetMap-bijdragers',
-    description: 'Zondagsdienst in de Harelbekestraat 64, 9000 Gent, en gebed op Teams in de week. VNC Worldwide, Victory Christian Network of Churches.',
+    title: 'VNC Worldwide | Kerk in Gent',
+    description: 'Christelijke kerk in Gent, België. Zondagsdienst in de Harelbekestraat 64, 9000 Gent, en gebed op Teams in de week. Victory Christian Network of Churches.',
   },
 };
