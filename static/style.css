@@ -32,16 +32,19 @@ h1 span { display: block; }
 .book img { position: relative; left: 50%; width: max(100%, 720px); max-width: none; height: auto; transform: translateX(-50%); }
 
 .week { position: relative; margin-top: -150px; }
-.week ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 1px; background: var(--line); border-radius: 1.75rem; overflow: hidden; box-shadow: 0 30px 80px -20px rgb(50 6 14 / .35); }
-.week li { flex: 1 1 12.5rem; min-height: clamp(168px, 23.5vw, 300px); padding: 1.75rem; display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; background: #fff; }
-.day, .place, .date { color: var(--muted); }
-h3 { margin-top: .375rem; font-size: 1.5rem; font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
-.time { font-size: 1.25rem; font-weight: 500; letter-spacing: -.02em; line-height: 1.25; white-space: nowrap; }
-.place { margin-top: .375rem; }
-.week .church { flex: 1.5 1 16.25rem; background: var(--crimson); color: #fff; }
-.church .day, .church .place { color: #fff; }
-.church h3 { font-size: 2rem; }
-.church .time { font-size: 1.75rem; font-weight: 600; }
+.week ul { list-style: none; padding: 0; display: grid; grid-template-columns: 21rem 1fr; background: #fff; border-radius: 1.75rem; overflow: hidden; box-shadow: 0 30px 80px -20px rgb(50 6 14 / .35); }
+.week li { display: grid; grid-template-columns: 1.1fr 1fr 9.5rem; align-items: center; gap: .25rem 1.5rem; margin-inline: 2rem; padding-block: 1.375rem; }
+.week li:not(.church, :last-child) { border-bottom: 1px solid var(--line); }
+.day { font-weight: 500; }
+.place, .date { color: var(--muted); }
+.date, .place { font-size: 1rem; }
+h3 { font-size: 1.375rem; font-weight: 600; letter-spacing: -.03em; line-height: 1.25; }
+.time { font-size: 1.25rem; font-weight: 500; letter-spacing: -.02em; line-height: 1.25; text-align: right; white-space: nowrap; }
+/* Sunday stands beside the rows. The span is the number of other gatherings. */
+.week .church { grid-row: span 4; display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; margin: 0; padding: 2rem; background: var(--crimson); color: #fff; }
+.church .place { margin-top: .5rem; font-size: 1.0625rem; color: #fff; }
+.church h3 { font-size: 2.25rem; line-height: 1.1; }
+.church .time { margin-top: auto; padding-top: 2rem; font-size: 1.875rem; font-weight: 600; }
 
 .find { padding-block: 7rem 1.5rem; }
 .head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem 3rem; }
@@ -59,5 +62,18 @@ footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: s
 .social a { display: block; padding: .625rem; color: var(--ink); text-decoration: none; }
 .social a:hover { color: var(--crimson); }
 
+@media (max-width: 62rem) {
+  .week ul { grid-template-columns: 1fr; }
+  .week .church { grid-row: auto; display: grid; grid-template-columns: 1fr auto; align-items: end; }
+  .church > :first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 44rem) {
+  .week li { grid-template-columns: 1fr auto; align-items: baseline; margin-inline: 1.5rem; }
+  .week li:not(.church) > :first-child { display: contents; }
+  .week li:not(.church) > :nth-child(2), .date { grid-column: 1 / -1; }
+  .week li:not(.church) .time { grid-area: 1 / 2; }
+  .week .church { grid-template-columns: 1fr; padding: 1.5rem; }
+  .church .time { padding-top: 1rem; text-align: left; }
+}
 @media (max-width: 40rem) { .intro { padding-block: 3rem 1.5rem; } .find { padding-top: 5rem; } .map { height: 420px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .button { transition: none; } }

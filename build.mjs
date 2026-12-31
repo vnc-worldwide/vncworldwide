@@ -25,14 +25,14 @@ const card = (g, lang) => {
   return `
           <li${g.online ? '' : ' class="church"'}>
             <div>
-              <p class="day">${g.lastOfMonth ? t.lastOfMonth : t.days[g.day]}</p>
-              <h3>${t.names[g.id]}</h3>${g.lastOfMonth ? `
+              <p class="day">${g.lastOfMonth ? t.lastOfMonth : t.days[g.day]}</p>${g.lastOfMonth ? `
               <p class="date" data-last-weekday="${g.day}" data-night="${t.night}" hidden>${t.next} <span></span></p>` : ''}
             </div>
             <div>
-              <p class="time">${formatTime(g, lang)}</p>
+              <h3>${t.names[g.id]}</h3>
               <p class="place">${t.places[g.id]}</p>
             </div>
+            <p class="time">${formatTime(g, lang)}</p>
           </li>`;
 };
 
